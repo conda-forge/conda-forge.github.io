@@ -129,19 +129,17 @@ requirements:
 
 ## Using newer MSVC versions
 
-Given that conda-forge is currently (June 2025) on the latest VS line, it's currently not possible
-to use even newer versions. However, we expect a new Visual Studio major version within the next year
-or so, and once it becomes available in the runner-images for Azure Pipelines and then in conda-forge,
-it will be possible to opt into newer compilers (e.g. for C++23 support) as follows.
+conda-forge pins the compiler version used for its windows builds and does not move to the
+new version right away to give projects time to add support for the newer compiler versions.
+Once a new MSVC version becomes available in the runner-images for Azure Pipelines and then in conda-forge, it will be possible to opt into newer compilers (e.g. for C++23 support) as follows.
 
 In `recipe/conda_build_config.yaml` file:
 
 ```recipe title="recipe/conda_build_config.yaml"
-# note: future VS version is speculative!
-c_compiler:    # [win]
-- vs2026       # [win]
-cxx_compiler:  # [win]
-- vs2026       # [win]
+c_compiler_version:    # [win]
+- 2026                 # [win]
+cxx_compiler_version:  # [win]
+- 2026                 # [win]
 ```
 
 After making these changes don't forget to rerender with `conda-smithy` (to rerender manually use `conda smithy rerender` from the command line).
