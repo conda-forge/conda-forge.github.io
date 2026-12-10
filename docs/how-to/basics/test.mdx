@@ -19,6 +19,7 @@ Skipping a subset of tests can be desirable if:
 - they impose significant load on the conda-forge [CI](/docs/glossary.md#ci) infrastructure
 - they impose significant load on other infrastructure, for example by downloading data from third-party websites
 - they are flaky (often incorrectly fail)
+- they depend on additional data files that increase the final artifact size unreasonably
 
 This how-to provides suggestions how to test different types of packages.
 
@@ -105,7 +106,7 @@ installed and can run.
 
 ### Smoke testing
 
-For the best information about testing, see the test sectios in the
+For the best information about testing, see the test sections in the
 [rattler-build](https://rattler-build.prefix.dev/latest/reference/recipe_file/#tests-section)
 or [conda-build docs](https://docs.conda.io/projects/conda-build/en/stable/resources/define-metadata.html#test-section).
 
