@@ -10,6 +10,8 @@ that the package works as intended.
 
 This tutorial assumes that you have conda, conda-smithy and git installed.
 
+For more information on testing, see the [testing howto](/docs/how-to/basics/test/).
+
 ## Clone the feedstock
 
 Let's start by cloning the
