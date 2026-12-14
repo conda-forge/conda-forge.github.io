@@ -228,7 +228,7 @@ Recommended:
    Alternatively, a patch can be applied. See [example](https://github.com/conda-forge/staged-recipes/pull/19166/commits/0284fc6da273031a4f93a1fea4533822cd4b385d).
 2. The modules checked by `test.imports` are not empty (this can happen with placeholder `__init__.py` files in top-level packages).
 3. The versions reported by `pip list` and `conda build` logs match.
-4. `pip check` passes. See [pip check](../adding_pkgs#testing-python-packages) for more details.
+4. `pip check` passes. See [smoke testing](/docs/how-to/basics/test/#smoke-testing) for more details.
 5. If a project can be considered `noarch` (see [criteria](/docs/how-to/basics/noarch/#noarch-python)), it should be packaged as such.
 
 <a id="compiled-objects"></a>
