@@ -498,6 +498,46 @@ The example above omits typical overhead needed to support Windows compilation, 
 
 :::
 
+### CUDA
+
+The CUDA compiler supports cross-compiling from `linux-64` to `linux-aarch64`, and from `win-64` to `win-arm64`. Recipes that use `{{ compiler('cuda') }}` need no extra changes. A simple CUDA C++ library that uses CMake and links to cuBLAS might look like this:
+
+<RecipeTabs>
+
+```recipe
+requirements:
+  build:
+    - {{ compiler("c") }}
+    - {{ compiler("cxx") }}
+    - {{ compiler("cuda") }}
+    - {{ stdlib("c") }}
+    - cmake
+    - ninja
+  host:
+    - cuda-version {{ cuda_compiler_version }}.*
+    - libcublas-dev
+```
+
+```recipe
+requirements:
+  build:
+    - ${{ compiler("c") }}
+    - ${{ compiler("cxx") }}
+    - ${{ compiler("cuda") }}
+    - ${{ stdlib("c") }}
+    - cmake
+    - ninja
+  host:
+    - cuda-version ${{ cuda_compiler_version }}.*
+    - libcublas-dev
+```
+
+</RecipeTabs>
+
+When cross-compiling, the CUDA compiler package installs an `nvcc` that runs on the build platform. It also installs the headers and libraries that `nvcc` needs for the host platform, such as the CUDA Runtime library (`cudart`). The C++ compiler must also be in `build`, because `nvcc` uses it to compile the code that runs on the CPU. The CUDA libraries that your package links to, such as `libcublas-dev`, go in `host`, like any other library. In the build script, pass `CMAKE_ARGS` to `cmake`, as in the [CMake example](#cmake).
+
+For platform-specific details, see [CUDA cross-compilation](/docs/maintainer/knowledge_base/#cuda-cross-compilation) in the knowledge base.
+
 ### Other examples
 
 There are more variations of this approach in the wild. So this is not meant to be exhaustive,
