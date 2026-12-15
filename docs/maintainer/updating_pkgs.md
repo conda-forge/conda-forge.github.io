@@ -282,6 +282,8 @@ PRs are free to be opened by anyone!!! Thank you for your time and effort!!!
 
 For an example see [this](https://github.com/conda-forge/cudnn-feedstock/issues/20) issue.
 
+`extra.recipe-maintainers` can also list GitHub teams, such as `conda-forge/perl-packagers`.
+
 <a id="maintaining-several-versions"></a>
 
 ## Maintaining several versions
