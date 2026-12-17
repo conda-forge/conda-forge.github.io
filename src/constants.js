@@ -117,9 +117,9 @@ export const urls = {
         name: "conda-forge documentation",
         link: "https://github.com/conda-forge/conda-forge.github.io",
         badge:
-          "https://github.com/conda-forge/conda-forge.github.io/workflows/deploy/badge.svg",
+          "https://github.com/conda-forge/conda-forge.github.io/actions/workflows/deploy.yml/badge.svg",
         badgeLink:
-          "https://github.com/conda-forge/conda-forge.github.io/actions?query=workflow%3Adeploy",
+          "https://github.com/conda-forge/conda-forge.github.io/actions/workflows/deploy.yml",
       },
       {
         name: "conda-forge-bot",

@@ -11,6 +11,7 @@
         "label": "Miniforge",
         "href": "/download"
       },
+      "user/system_setup_compilers",
       {
         "type": "link",
         "label": "Get help",
@@ -95,6 +96,11 @@
             "type": "doc",
             "label": "Create noarch packages",
             "id": "how-to/basics/noarch"
+          },
+          {
+            "type": "doc",
+            "label": "Test packages",
+            "id": "how-to/basics/test"
           }
         ]
       },
