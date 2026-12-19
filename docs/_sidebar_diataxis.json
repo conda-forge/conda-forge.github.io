@@ -217,6 +217,11 @@
             "id": "how-to/advanced/package-a-fork"
           },
           {
+            "type": "doc",
+            "label": "Create maintenance teams",
+            "id": "how-to/advanced/maintenance-teams"
+          },
+          {
             "type": "link",
             "label": "Rename packages",
             "href": "#"
