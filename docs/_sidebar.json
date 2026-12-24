@@ -9,6 +9,7 @@
     },
     "items": [
       "user/introduction",
+      "user/what-is-conda-forge",
       "user/tipsandtricks",
       "user/system_setup_compilers",
       "user/cuda",
