@@ -178,6 +178,12 @@ python build-locally.py 2>&1 | tee log.txt
 
 to save it in a text file for future inspection.
 
+:::note
+
+If `build-locally.py` fails with a `File name too long` error on Linux, your feedstock directory may be located on an encrypted filesystem such as `ecryptfs` (for example, an encrypted home directory). Because `build-locally.py` mounts the feedstock directory into the build container, installing conda or Miniconda in an unencrypted location will not resolve the error. Instead, clone the feedstock to an unencrypted directory (such as `/tmp/my-feedstock`) and run `build-locally.py` from there.
+
+:::
+
 Once built, you can find the finished package in the `build_artifacts` directory in your feedstock, which can be used as a channel.
 
 To create a new environment `my-new-env` using conda, and which will contain the new built package `my-package`, run:
